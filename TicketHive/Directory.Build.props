@@ -1,15 +1,18 @@
 <Project>
-  <!-- See https://aka.ms/dotnet/msbuild/customize for more details on customizing your build -->
-  <PropertyGroup>
-	  <TargetFramework>net8.0</TargetFramework>
-	  <LangVersion>latest</LangVersion>
-	  <Nullable>enable</Nullable>
-	  <ImplicitUsings>enable</ImplicitUsings>
-	  <!-- Quality gates: the build fails instead of collecting warnings -->
-	  <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-	  <AnalysisLevel>latest-recommended</AnalysisLevel>
-	  <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-	  <GenerateDocumentationFile>false</GenerateDocumentationFile>
-
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Quality gates: the build fails instead of collecting warnings -->
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<AnalysisLevel>latest-recommended</AnalysisLevel>
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+		<GenerateDocumentationFile>false</GenerateDocumentationFile>
+	</PropertyGroup>
+	<!-- Test projects can see internal types of the project they test 
+	<ItemGroup Condition="!$(MSBuildProjectName.EndsWith('Tests'))">
+		<InternalsVisibleTo Include="$(MSBuildProjectName).UnitTests" />
+		<InternalsVisibleTo Include="TicketHive.Api.IntegrationTests" />
+	</ItemGroup>-->
 </Project>
